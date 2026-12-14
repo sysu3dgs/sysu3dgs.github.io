@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1413"><title>十段重建对照 · 中山大学校园 Real2Sim</title>
+<link rel="stylesheet" href="round.css">
+</head>
+<body>
+<main>
+<header><a class="brand" href="../">校园 <em>Real2Sim</em></a><a href="../batch.html">逐帧评测</a><a href="../coverage/">新增机位</a></header>
+<div class="intro"><p>中山大学校园航拍</p><h1>十段重建对照</h1></div>
+<p id="overviewText"></p>
+<nav id="segments" aria-label="选择航拍片段"></nav>
+<details id="overview" hidden><summary>查看十段验收汇总</summary>
+<div class="table-wrap"><table><thead><tr><th scope="col">航拍片段</th><th scope="col">播放版本</th><th scope="col">全段提高机位数</th><th scope="col">留出机位 PSNR 变化中位数</th></tr></thead><tbody id="overviewRows"></tbody></table></div>
+<a href="results.json" download>下载十段配对指标与留出记录</a></details>
+<p id="status" role="status">正在读取实验记录…</p>
+<article id="detail" hidden>
+<div class="title"><div><p id="coverage"></p><h2 id="heading"></h2></div><span class="decision" id="decision"></span></div>
+<div class="player-tools">
+  <fieldset><legend>回放版本</legend><button type="button" id="baseline">上一版</button><button type="button" id="candidate">本轮模型</button></fieldset>
+  <span>左侧实拍 · 右侧仿真</span>
+</div>
+<video id="replay" controls playsinline preload="metadata" aria-label="实拍与所选版本的同机位回放"></video>
+<div class="seek"><label for="frame">逐机位查看</label><input id="frame" type="range" min="1" step="1" value="1"><output id="counter" for="frame"></output></div>
+<div class="readout"><span id="viewName"></span><span id="score"></span></div>
+<section aria-labelledby="compareHeading">
+  <div class="section-title"><h3 id="compareHeading">同机位定格</h3><div class="still-actions"><button id="held" type="button">典型留出机位</button><button id="worst" type="button">最弱机位</button><button id="freeze" type="button">对照当前机位</button></div></div>
+  <p class="explain" id="snapshotState" role="status">暂停到要检查的位置，按「对照当前机位」查看实拍与两个模型。</p>
+  <div id="stills" hidden><figure><figcaption>实拍</figcaption><a target="_blank" rel="noopener"><canvas aria-label="同机位航拍实景"></canvas></a></figure><figure><figcaption>上一版</figcaption><a target="_blank" rel="noopener"><canvas aria-label="同机位上一版仿真"></canvas></a></figure><figure><figcaption>本轮模型</figcaption><a target="_blank" rel="noopener"><canvas aria-label="同机位本轮仿真"></canvas></a></figure></div>
+</section>
+<section><h3>相同机位的实拍误差</h3><p class="explain">PSNR 越高，渲染越接近对应实拍。下表按机位取中位数。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">机位范围</th><th scope="col">上一版</th><th scope="col">本轮</th><th scope="col">提高机位数</th><th scope="col">配对 PSNR 变化</th><th scope="col">配对 SSIM 变化</th></tr></thead><tbody id="measurements"></tbody></table></div>
+<p class="explain">留出机位未参与本轮模型参数拟合，可用于版本筛选。部分机位可能参与过基础模型训练。</p><p id="note"></p>
+<div id="externalAudit" hidden><h4>独立机位复测</h4><p id="externalText"></p><p class="links"><a id="externalImage" target="_blank" rel="noopener">查看独立机位实拍与两版渲染</a><a id="externalScores" download>下载独立机位指标</a></p></div>
+<details><summary>查看评测与采用条件</summary>
+<p>本轮回放在 Isaac Sim 以 1880 × 1056 采集并缩至 940 × 528 评测。片段 05 的上一版也经过双倍分辨率采集，其余上一版以 940 × 528 采集。两版视频都来自对应的实拍和仿真图像。</p>
+<p>全段须有过半机位的 PSNR 提高，且逐机位 PSNR 变化中位数为正。留出机位的 PSNR 变化中位数也须为正，结构相似度 SSIM 变化中位数须大于或等于零。片段 08 还复核第 45–47 个机位的道路和先前改善的建筑局部。</p>
+</details>
+<div class="links"><a id="download" download>下载本轮逐帧分数</a></div>
+</section>
+</article>
+</main>
+<script src="../clips.js"></script><script src="../replay08.js"></script><script src="data.js"></script><script src="round.js"></script>
+</body></html>

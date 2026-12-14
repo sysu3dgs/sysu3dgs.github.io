@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屋顶与立面 · 中山大学校园重建</title>
+<link rel="stylesheet" href="compare.css"></head>
+<body><main>
+<header><a href="../index.html">校园 Real2Sim</a><a href="../batch.html">十段航拍回放</a></header>
+<div class="intro"><small>航拍 08　/　原生 3DGS 渲染</small><h1>屋顶与立面</h1>
+<p>在同一机位拖动分界线，查看两种画面在瓦面、窗列和树冠上的差别。</p></div>
+<div class="controls">
+<label>机位<select id="view"></select></label>
+<label>查看范围<select id="region"><option value="full">整幅画面</option><option value="roof">屋顶放大</option><option value="facade">立面放大</option></select></label>
+<label>左侧画面<select id="left"><option value="base">原始 7k 模型</option><option value="reference">航拍实景</option><option value="sparse">上一轮 · 稀疏输入</option><option value="dense">上一轮 · 加密输入</option></select></label>
+<label>右侧画面<select id="right"><option value="candidate">本轮优化</option><option value="reference">航拍实景</option><option value="base">原始 7k 模型</option></select></label>
+</div>
+<figure><div id="stage"><canvas width="940" height="528" aria-label="当前机位两种画面的同区域对比"></canvas><div class="badge" id="labelLeft"></div><div class="badge" id="labelRight"></div></div>
+<figcaption><label for="split">对比分界</label><input id="split" type="range" min="0" max="100" value="50"><output for="split" id="position">50%</output></figcaption></figure>
+<div id="reading" aria-live="polite"></div>
+<h2>沿整段航线回放</h2><p id="replaySummary"></p>
+<label for="replayVersion">Isaac Sim 回放版本</label>
+<select id="replayVersion"><option value="new">本轮优化</option><option value="base">原始 7k 模型</option></select>
+<video id="replay" controls playsinline preload="none" aria-label="左侧实拍、右侧仿真"></video>
+<p>左侧实拍，右侧仿真。切换版本会保留当前机位。</p><h2>这次调整了什么</h2>
+<p>从原始 7,000 步模型继续优化 1,080 步。轮换使用建筑附近的补帧与整段航线的其他机位，同时约束像素颜色和相邻像素的亮度、颜色变化。近处的五张原航拍机位以更高分辨率参与训练。</p>
+<p id="summary"></p>
+<p>七个局部机位用于和上一轮比较，六个其他机位用来检查这次调整对航线其他位置的影响。这六个机位可能参加过基础模型训练。分数按无损图像计算，展示图为压缩预览。</p>
+<p><a href="results.json" download>下载各机位的测量结果</a>　<a href="../loop08/">查看上一轮 Isaac 对照</a></p>
+</main><script src="../replay08.js"></script><script src="compare.js" defer></script></body></html>
