@@ -11,14 +11,14 @@ function draw() {
   const w=endX-x, h=endY-y, scale=Math.min(canvas.width/w,canvas.height/h);
   const dw=w*scale, dh=h*scale, dx=(canvas.width-dw)/2, dy=(canvas.height-dh)/2;
   const split=canvas.width*Number(get('split').value)/100;
-  ctx.fillStyle='#122019';
+  ctx.fillStyle='#eef3f5';
   ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(images[1],x,y,w,h,dx,dy,dw,dh);
   ctx.save();
   ctx.beginPath();ctx.rect(0,0,split,canvas.height);ctx.clip();
   ctx.drawImage(images[0],x,y,w,h,dx,dy,dw,dh);
   ctx.restore();
-  ctx.fillStyle='#def9ba';ctx.fillRect(split-1,dy,2,dh);
+  ctx.fillStyle='#116b59';ctx.fillRect(split-1,dy,2,dh);
   get('position').value=get('split').value+'%';
 }
 function loadImage(url) {

@@ -2,17 +2,17 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1413"><title>十段重建对照 · 中山大学校园 Real2Sim</title>
+<meta name="theme-color" content="white"><title>十段重建对照 · 中山大学SYSU3DGS</title>
 <link rel="stylesheet" href="round.css">
-</head>
-<body>
+<link rel="stylesheet" href="../academic.css"></head>
+<body><header class="site-head"><a class="wordmark" href="../">SYSU3DGS</a><div><a href="../coverage/">完整航线</a><a href="../round10/" aria-current="page">重建对照</a><a href="../batch.html">逐帧评测</a><a href="../cases/">实验案例</a></div></header>
 <main>
-<header><a class="brand" href="../">校园 <em>Real2Sim</em></a><a href="../batch.html">逐帧评测</a><a href="../coverage/">新增机位</a></header>
+
 <div class="intro"><p>中山大学校园航拍</p><h1>十段重建对照</h1></div>
 <p id="overviewText"></p>
 <nav id="segments" aria-label="选择航拍片段"></nav>
 <details id="overview" hidden><summary>查看十段验收汇总</summary>
-<div class="table-wrap"><table><thead><tr><th scope="col">航拍片段</th><th scope="col">播放版本</th><th scope="col">全段提高机位数</th><th scope="col">留出机位 PSNR 变化中位数</th></tr></thead><tbody id="overviewRows"></tbody></table></div>
+<div class="table-wrap"><div class="scroll"><table><thead><tr><th scope="col">航拍片段</th><th scope="col">播放版本</th><th scope="col">全段提高机位数</th><th scope="col">留出机位 PSNR 变化中位数</th></tr></thead><tbody id="overviewRows"></tbody></table></div></div>
 <a href="results.json" download>下载十段配对指标与留出记录</a></details>
 <p id="status" role="status">正在读取实验记录…</p>
 <article id="detail" hidden>
@@ -30,7 +30,7 @@
   <div id="stills" hidden><figure><figcaption>实拍</figcaption><a target="_blank" rel="noopener"><canvas aria-label="同机位航拍实景"></canvas></a></figure><figure><figcaption>上一版</figcaption><a target="_blank" rel="noopener"><canvas aria-label="同机位上一版仿真"></canvas></a></figure><figure><figcaption>本轮模型</figcaption><a target="_blank" rel="noopener"><canvas aria-label="同机位本轮仿真"></canvas></a></figure></div>
 </section>
 <section><h3>相同机位的实拍误差</h3><p class="explain">PSNR 越高，渲染越接近对应实拍。下表按机位取中位数。</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">机位范围</th><th scope="col">上一版</th><th scope="col">本轮</th><th scope="col">提高机位数</th><th scope="col">配对 PSNR 变化</th><th scope="col">配对 SSIM 变化</th></tr></thead><tbody id="measurements"></tbody></table></div>
+<div class="table-wrap"><div class="scroll"><table><thead><tr><th scope="col">机位范围</th><th scope="col">上一版</th><th scope="col">本轮</th><th scope="col">提高机位数</th><th scope="col">配对 PSNR 变化</th><th scope="col">配对 SSIM 变化</th></tr></thead><tbody id="measurements"></tbody></table></div></div>
 <p class="explain">留出机位未参与本轮模型参数拟合，可用于版本筛选。部分机位可能参与过基础模型训练。</p><p id="note"></p>
 <div id="externalAudit" hidden><h4>独立机位复测</h4><p id="externalText"></p><p class="links"><a id="externalImage" target="_blank" rel="noopener">查看独立机位实拍与两版渲染</a><a id="externalScores" download>下载独立机位指标</a></p></div>
 <details><summary>查看评测与采用条件</summary>
