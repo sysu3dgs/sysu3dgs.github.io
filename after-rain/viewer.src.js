@@ -95,6 +95,7 @@ async function select(i){
     if(i>=2){center.set(...[[-55,10,28],[-75,10,8],[-30,10,10],[105,12,12]][i-2]);radius=[127,185,155,180][i-2]}
     fit()
     current=i
+    document.querySelector("#pano").href="pano/#"+file
     history.replaceState(null,'','#'+file)
     panel.hidden=true
   }catch(e){

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>相山初霁 · Cycles 全景</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#143336;color:#fff;font:14px system-ui,"PingFang SC",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;gap:10px;padding:24px 3vw;pointer-events:none;text-shadow:0 1px 5px #0008}
+header{top:0;padding-top:max(24px,env(safe-area-inset-top));background:linear-gradient(#041b21bc,transparent)}
+footer{bottom:0;flex-direction:column;padding-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#041b21d9);padding-top:52px}
+h1{margin:0 0 3px;font:600 26px "Songti SC",serif;letter-spacing:.14em}
+header div{margin-right:auto}
+a,button{pointer-events:auto;color:inherit;cursor:pointer;text-decoration:none}
+button,header a,nav{font:inherit;border:1px solid #ffffff45;border-radius:24px;background:#0a2027ab;backdrop-filter:blur(14px);padding:9px 15px}
+nav{display:flex;padding:4px;gap:2px}
+nav button{border:none;background:none;backdrop-filter:none;padding:10px 18px}
+button:hover,header a:hover{background:#375751}
+button[aria-pressed=true]{background:#f0f5ee;color:#154238}
+footer a{font-size:12px;color:#e0e9e4}
+footer a:hover{text-decoration:underline}
+#note{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#122f33df;border-radius:15px;padding:18px;text-align:center}
+#note[hidden]{display:none}
+@media(max-width:630px){
+header{gap:5px}button,header a{font-size:12px;padding:8px}h1{font-size:20px}small{font-size:11px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-radius:20px}nav button{font-size:13px;padding:8px}
+}
+@media(max-height:420px){footer,header{padding:8px}footer small,footer a{display:none}nav{display:flex;justify-content:center}}
+select{pointer-events:auto;cursor:pointer;max-width:90vw;border-radius:24px;padding:7px 15px;background:#102b30da;color:white;font:inherit;border:1px solid #ffffff65}
+@media(max-height:420px){footer{flex-direction:row;justify-content:center}nav{width:auto}nav button{padding:6px;font-size:12px}select{max-width:28vw;font-size:12px}}
+</style>
+<canvas aria-label="校园全景，可用方向键转动视角，加减键变焦"></canvas>
+<header><div><h1><a href="../../" aria-label="返回 SYSU3DGS 首页" style="font:inherit;background:none;border:0;padding:0;backdrop-filter:none">相山初霁</a></h1><small>Cycles · 固定机位 360°</small></div><a id="free" href="../">简模自由移动 ↗</a><button id="reset">复位</button><button id="full">全屏</button></header>
+<div id="note" role="status">正在加载全景…</div>
+<footer><small>拖动环视　滚轮或双指缩放</small><select aria-label="按学院切换机位"></select><nav aria-label="切换场景"></nav>
+<a href="https://github.com/LightbringerLucas-ultra/SYSU-Shenzhen-After-Rain">原作 LightbringerLucas-ultra · 相山初霁 v1.3.0 ↗</a></footer>
+<script type="module" src="pano.js"></script>
+</html>
